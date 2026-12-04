@@ -108,7 +108,7 @@ const uid = useId()
       <div className="flex flex-col items-center text-center gap-3 py-6">
         <CheckCircle size={40} className="text-green-500" />
         <p className="text-white font-semibold">You&apos;re registered!</p>
-        <p className="text-white/60 text-sm">We can't wait to worship and give thanks with you</p>
+        <p className="text-white/60 text-sm">We can&apos;t wait to worship and give thanks with you</p>
       </div>
     )
   }

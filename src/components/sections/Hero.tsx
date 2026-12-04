@@ -26,15 +26,19 @@ function AvatarStack() {
 
 const HERO_IMAGES = [
   { src: "/assets/Heroimages/Hero1.jpg", alt: "Professionals in a discussion" },
-  { src: "/assets/Heroimages/Hero2.jpg", alt: "Team celebrating" },
-  { src: "/assets/Heroimages/Hero3.jpg", alt: "Conference event" },
-  { src: "/assets/Heroimages/Hero4.jpg", alt: "Networking professionals" },
+    { src: "/assets/Heroimages/WPN-32.jpg", alt: "Team celebrating" },
+    { src: "/assets/Heroimages/WPN-20.jpg", alt: "Conference event" },
+  { src: "/assets/Heroimages/WPN-152.jpg", alt: "Professionals talking" },
+    { src: "/assets/Heroimages/WPN-80.jpg", alt: "Professionals talking" },
+    { src: "/assets/Heroimages/WPN-62.jpg", alt: "Professionals talking" },
+    { src: "/assets/Heroimages/WPN-122.jpg", alt: "Networking professionals" },
+      { src: "/assets/Heroimages/WPN-67.jpg", alt: "Professionals talking" },
   { src: "/assets/Heroimages/Hero5.jpg", alt: "Professionals talking" },
-  { src: "/assets/Heroimages/Hero1.jpg", alt: "Professionals in a discussion" },
-  { src: "/assets/Heroimages/Hero2.jpg", alt: "Team celebrating" },
-  { src: "/assets/Heroimages/Hero3.jpg", alt: "Conference event" },
-  { src: "/assets/Heroimages/Hero4.jpg", alt: "Networking professionals" },
-  { src: "/assets/Heroimages/Hero5.jpg", alt: "Professionals talking" },
+  { src: "/assets/Heroimages/WPN-94.jpg", alt: "Conference event" },
+    { src: "/assets/Heroimages/WPN-29.jpg", alt: "Conference event" },
+      { src: "/assets/Heroimages/WPN-30.jpg", alt: "Professionals in a discussion" },
+  { src: "/assets/Heroimages/WPN-150.jpg", alt: "Professionals talking" },
+  { src: "/assets/Heroimages/WPN-152.jpg", alt: "Professionals talking" },
 ];
 
 export function Hero() {

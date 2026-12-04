@@ -8,7 +8,7 @@ const WHY_ITEMS = [
     title: "Discipleship & God’s purpose",
     description:
       "Align your career with your calling, live intentionally, and reflect Christ’s values daily in a competitive marketplace.",
-    image: '/assets/Gallery1.jpg',
+    image: '/assets/WPN-9.jpg',
     imageAlt: 'Person in worship',
   },
   {
@@ -24,7 +24,7 @@ const WHY_ITEMS = [
     title: 'Future Talent Readiness',
     description:
       'Prepare for your next breakthrough. Equip yourself with the strategic mindset and core competence needed to step into and succeed in emerging leadership roles.',
-    image: '/assets/Gallery2.jpg',
+    image: '/assets/WPN-62.jpg',
     imageAlt: 'Professional women smiling',
   },
 ]

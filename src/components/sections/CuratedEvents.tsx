@@ -151,7 +151,7 @@ export function CuratedEvents({ events }: CuratedEventsProps) {
 
   useEffect(() => () => { if (timeoutRef.current) clearTimeout(timeoutRef.current) }, [])
 
-  const TabToggle = () => (
+  const renderTabToggle = () =>(
     <div
       className="flex rounded-lg border gap-0"
       style={{ borderColor: '#E8A33D', backgroundColor: 'transparent' }}
@@ -196,7 +196,7 @@ export function CuratedEvents({ events }: CuratedEventsProps) {
 
           {/* Tabs + View all row */}
           <div className="flex items-center justify-between mb-5">
-            <TabToggle />
+            {renderTabToggle()}
             <button className="text-sm font-semibold" style={{ color: '#E8A33D' }}>
               View all
             </button>
@@ -243,7 +243,7 @@ export function CuratedEvents({ events }: CuratedEventsProps) {
           <div className="flex-1 min-w-0 borde">
             {/* Tabs — top right */}
             <div className="flex justify-end mb-5">
-              <TabToggle />
+             {renderTabToggle()}
             </div>
 
             {/* Event list with fade + locked height during transition */}

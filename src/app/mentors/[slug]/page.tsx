@@ -8,7 +8,7 @@ import { Footer } from '@/components/Footer'
 export const revalidate = 300
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 interface Mentor {
@@ -39,7 +39,8 @@ async function getMentor(slug: string): Promise<Mentor | null> {
 }
 
 export default async function MentorProfilePage({ params }: Props) {
-  const mentor = await getMentor(params.slug)
+  const { slug } = await params
+  const mentor = await getMentor(slug)
 
   if (!mentor) notFound()
 
