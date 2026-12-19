@@ -7,6 +7,7 @@ import {
   FALLBACK_ARTICLES,
 } from "@/lib/fallback-data";
 import { getPublicExperienceGroups } from "@/lib/groups.server";
+import { getGalleryAlbums } from "@/lib/gallery.server";
 
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/sections/Hero";
@@ -19,6 +20,7 @@ import { FeaturedEvent } from "@/components/sections/FeaturedEvent";
 // import { CuratedEvents } from "@/components/sections/CuratedEvents";
 import { TestimonialCarousel } from "@/components/sections/TestimonialCarousel";
 import { MemberStories } from "@/components/sections/MemberStories";
+import { Gallery } from "@/components/sections/Gallery";
 // import { JoinCTA } from "@/components/sections/JoinCTA";
 import { FAQ } from "@/components/sections/FAQ";
 // import { LatestArticles } from "@/components/sections/LatestArticles";
@@ -89,6 +91,7 @@ export default async function HomePage() {
     memberStories,
     articles,
   } = await getData();
+  const galleryAlbums = await getGalleryAlbums();
 
   return (
     <>
@@ -129,6 +132,7 @@ export default async function HomePage() {
         {/* <CuratedEvents events={curatedEvents} /> */}
         <TestimonialCarousel />
         <MemberStories stories={memberStories} />
+        <Gallery albums={galleryAlbums} />
         {/* <JoinCTA /> */}
         <FAQ />
         {/* <LatestArticles articles={articles} /> */}
