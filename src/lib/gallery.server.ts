@@ -14,7 +14,7 @@ const BUCKET = 'gallery'
 
 // Photos already in /public, used until the Supabase bucket has files.
 const FALLBACK_MEDIA: Record<string, GalleryMedia[]> = {
-  'physical-conference': [
+  'wpn-conference-2026': [
     'Heroimages/WPN-20.jpg',
     'Heroimages/WPN-29.jpg',
     'Heroimages/WPN-30.jpg',
@@ -29,16 +29,14 @@ const FALLBACK_MEDIA: Record<string, GalleryMedia[]> = {
     'Heroimages/WPN-150.jpg',
     'Heroimages/WPN-152.jpg',
   ].map(photo),
-  'virtual-conference': ['feauture.jpg', 'WPN-9.jpg'].map(photo),
-  'worship-session': [
+  'worship-2026': [
     'Gallery3.jpg',
     'Heroimages/Hero1.jpg',
     'Heroimages/Hero5.jpg',
     'Heroimages/Hero6.jpg',
   ].map(photo),
-  hangout: ['WPN-62.jpg', 'Heroimages/feautures.jpg'].map(photo),
 }
-FALLBACK_MEDIA['physical-conference'].splice(1, 0, {
+FALLBACK_MEDIA['wpn-conference-2026'].splice(1, 0, {
   type: 'video',
   url: '/assets/DDK.MOV',
   name: 'DDK.MOV',

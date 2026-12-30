@@ -33,24 +33,14 @@ export interface GalleryAlbum extends GalleryAlbumSummary {
  */
 export const GALLERY_ALBUMS: GalleryAlbumMeta[] = [
   {
-    slug: 'physical-conference',
-    title: 'Physical Conference',
-    tagline: 'from our in-person gatherings',
+    slug: 'wpn-conference-2026',
+    title: 'WPN Conference 2026',
+    tagline: 'from our 2026 conference',
   },
   {
-    slug: 'virtual-conference',
-    title: 'Virtual Conference',
-    tagline: 'from our online gatherings',
-  },
-  {
-    slug: 'worship-session',
-    title: 'Worship Session',
-    tagline: 'from our worship sessions',
-  },
-  {
-    slug: 'hangout',
-    title: 'Hangout',
-    tagline: 'from our community hangouts',
+    slug: 'worship-2026',
+    title: 'Worship 2026',
+    tagline: 'from our 2026 worship session',
   },
 ]
 
@@ -67,5 +57,8 @@ export function mediaTypeFromName(name: string): MediaType | null {
 export function formatCounts(photos: number, videos: number): string {
   const p = `${photos} photo${photos === 1 ? '' : 's'}`
   const v = `${videos} video${videos === 1 ? '' : 's'}`
+  // Leave out an empty kind ("420 photos", not "420 photos • 0 videos")
+  if (videos === 0) return p
+  if (photos === 0) return v
   return `${p} • ${v}`
 }

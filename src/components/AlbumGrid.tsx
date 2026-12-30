@@ -138,11 +138,15 @@ export function AlbumGrid({ media, title }: { media: GalleryMedia[]; title: stri
 
   const photos = media.filter((m) => m.type === 'photo').length
   const videos = media.length - photos
-  const tabs: { key: Filter; label: string; count: number }[] = [
-    { key: 'all', label: 'All', count: media.length },
-    { key: 'photo', label: 'Photos', count: photos },
-    { key: 'video', label: 'Videos', count: videos },
-  ]
+  // Tabs only help when an album has both kinds
+  const tabs: { key: Filter; label: string; count: number }[] =
+    photos && videos
+      ? [
+          { key: 'all', label: 'All', count: media.length },
+          { key: 'photo', label: 'Photos', count: photos },
+          { key: 'video', label: 'Videos', count: videos },
+        ]
+      : []
 
   const filtered = filter === 'all' ? media : media.filter((m) => m.type === filter)
   const shown = filtered.slice(0, visible)
@@ -156,36 +160,40 @@ export function AlbumGrid({ media, title }: { media: GalleryMedia[]; title: stri
 
   return (
     <>
-      <div role="tablist" className="mt-6 flex gap-6 border-b border-gray-200">
-        {tabs.map((tab) => {
-          const active = filter === tab.key
-          return (
-            <button
-              key={tab.key}
-              role="tab"
-              aria-selected={active}
-              onClick={() => {
-                setFilter(tab.key)
-                setVisible(PAGE_SIZE)
-              }}
-              className={`-mb-px border-b-2 pb-2.5 text-sm transition-colors ${
-                active
-                  ? 'border-blue-600 text-blue-600 font-medium'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
-              }`}
-            >
-              {tab.label} <span className="ml-0.5 text-xs text-gray-400">{tab.count}</span>
-            </button>
-          )
-        })}
-      </div>
+      {tabs.length > 0 && (
+        <div role="tablist" className="mt-6 flex gap-6 border-b border-gray-200">
+          {tabs.map((tab) => {
+            const active = filter === tab.key
+            return (
+              <button
+                key={tab.key}
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setFilter(tab.key)
+                  setVisible(PAGE_SIZE)
+                }}
+                className={`-mb-px border-b-2 pb-2.5 text-sm transition-colors ${
+                  active
+                    ? 'border-blue-600 text-blue-600 font-medium'
+                    : 'border-transparent text-gray-500 hover:text-gray-900'
+                }`}
+              >
+                {tab.label} <span className="ml-0.5 text-xs text-gray-400">{tab.count}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       {shown.length === 0 ? (
         <p className="py-16 text-center text-gray-500">
           No {filter === 'video' ? 'videos' : 'photos'} in this album yet.
         </p>
       ) : (
-        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 sm:gap-4">
+        <div
+          className={`${tabs.length ? 'mt-5' : 'mt-6'} grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 sm:gap-4`}
+        >
           {shown.map((item, i) => (
             <button
               key={item.url}
