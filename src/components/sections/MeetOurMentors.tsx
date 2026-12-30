@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useEffect } from 'react'
+import { useImageStatus } from '@/hooks/useImageStatus'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { Mentor } from '@/types/database'
@@ -23,23 +23,8 @@ interface MentorCardProps {
 
 function MentorCard({ mentor, index }: MentorCardProps) {
   const slug = nameToSlug(mentor.name)
-  const imgRef = useRef<HTMLImageElement>(null)
-  const [loaded, setLoaded] = useState(false)
-  const [errored, setErrored] = useState(false)
+  const { loaded, errored, attach, onLoad, onError } = useImageStatus(mentor.photo_url)
 
-  // Catches images already resolved (cache) before onLoad could attach.
-  useEffect(() => {
-    setLoaded(false)
-    setErrored(false)
-    const img = imgRef.current
-    if (img?.complete) {
-      if (img.naturalWidth === 0) {
-        setErrored(true)
-      } else {
-        setLoaded(true)
-      }
-    }
-  }, [mentor.photo_url])
 
   const showPhoto = Boolean(mentor.photo_url) && !errored
 
@@ -63,13 +48,13 @@ function MentorCard({ mentor, index }: MentorCardProps) {
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              ref={imgRef}
+              ref={attach}
               src={mentor.photo_url ?? undefined}
               alt={mentor.name}
               loading="lazy"
               decoding="async"
-              onLoad={() => setLoaded(true)}
-              onError={() => setErrored(true)}
+              onLoad={onLoad}
+              onError={onError}
               className={`w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${
                 loaded ? 'opacity-100' : 'opacity-0'
               }`}

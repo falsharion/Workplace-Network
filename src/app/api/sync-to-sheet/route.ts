@@ -21,9 +21,7 @@ export async function GET(req: NextRequest) {
   const { data, error } = await supabase
     .from('registrations')
     .select('id, created_at, first_name, last_name, email, phone_number, synced_to_sheet')
-    // 'synced_to_sheet' may not be in the generated TypeScript union for column names
-    // so cast to any to satisfy the client typing.
-    .eq('synced_to_sheet' as any, false)
+    .eq('synced_to_sheet', false)
     .order('created_at', { ascending: true })
     .limit(BATCH_SIZE)
 
@@ -47,8 +45,7 @@ export async function GET(req: NextRequest) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
           secret: process.env.APPS_SCRIPT_SECRET,
-          // Cast to any[] to avoid TypeScript union issues from the client typings
-          rows: (data as any[]).map((r) => ({
+          rows: data.map((r) => ({
             createdAt: r.created_at,
             firstName: r.first_name,
             lastName: r.last_name,
@@ -79,11 +76,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Sheet sync errored, will retry next run' }, { status: 502 })
   }
 
-  const ids = (data as any[]).map((r) => r.id)
+  const ids = data.map((r) => r.id)
   const { error: updateError } = await supabase
     .from('registrations')
-    // Cast to any to avoid TypeScript excess property checks for generated types
-    .update({ synced_to_sheet: true } as any)
+    .update({ synced_to_sheet: true })
     .in('id', ids)
 
   if (updateError) {
