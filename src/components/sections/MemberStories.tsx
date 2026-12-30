@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Play, Volume2, VolumeX } from 'lucide-react'
 import type { MemberStory } from '@/types/database'
+import { useImageStatus } from '@/hooks/useImageStatus'
 
 const STORY_IMAGES = [
   '/assets/Member1img.jpg',
@@ -21,7 +22,6 @@ interface MemberStoryCardProps {
 function MemberStoryCard({ story, index, isPlaying, onToggle }: MemberStoryCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
-  const imgRef = useRef<HTMLImageElement>(null)
 
   const [videoFailed, setVideoFailed] = useState(false)
   const [muted, setMuted] = useState(false)
@@ -29,27 +29,17 @@ function MemberStoryCard({ story, index, isPlaying, onToggle }: MemberStoryCardP
   const [buffering, setBuffering] = useState(false)
   const [scrubbing, setScrubbing] = useState(false)
 
-  const [imgLoaded, setImgLoaded] = useState(false)
-  const [imgError, setImgError] = useState(false)
 
   const imgSrc = story.photo_url ?? STORY_IMAGES[index % STORY_IMAGES.length]
   const hasVideo = Boolean(story.video_url) && !videoFailed
+  const {
+    loaded: imgLoaded,
+    errored: imgError,
+    attach: attachImg,
+    onLoad: onImgLoad,
+    onError: onImgError,
+  } = useImageStatus(imgSrc)
 
-  // Covers the case where the image was already cached/decoded before this
-  // handler attached — onLoad won't fire again for an already-complete
-  // image, so we check img.complete directly right after mount.
-  useEffect(() => {
-    setImgLoaded(false)
-    setImgError(false)
-    const img = imgRef.current
-    if (img?.complete) {
-      if (img.naturalWidth === 0) {
-        setImgError(true)
-      } else {
-        setImgLoaded(true)
-      }
-    }
-  }, [imgSrc])
 
   // Play/pause — resumes from currentTime instead of restarting, unless
   // the video already finished (then a re-play starts over, as expected).
@@ -162,13 +152,13 @@ function MemberStoryCard({ story, index, isPlaying, onToggle }: MemberStoryCardP
         {!imgError ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            ref={imgRef}
+            ref={attachImg}
             src={imgSrc}
             alt={story.name}
             loading="lazy"
             decoding="async"
-            onLoad={() => setImgLoaded(true)}
-            onError={() => setImgError(true)}
+            onLoad={onImgLoad}
+            onError={onImgError}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out ${
               imgLoaded ? 'opacity-100' : 'opacity-0'
             }`}

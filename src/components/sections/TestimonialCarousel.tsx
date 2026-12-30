@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useImageStatus } from '@/hooks/useImageStatus'
 
 const TESTIMONIALS = [
   {
@@ -32,24 +33,7 @@ function TestimonialPhoto({
   src: string
   alt: string
 }) {
-  const imgRef = useRef<HTMLImageElement>(null)
-  const [loaded, setLoaded] = useState(false)
-  const [errored, setErrored] = useState(false)
-
-  useEffect(() => {
-    setLoaded(false)
-    setErrored(false)
-
-    const img = imgRef.current
-
-    if (img?.complete) {
-      if (img.naturalWidth === 0) {
-        setErrored(true)
-      } else {
-        setLoaded(true)
-      }
-    }
-  }, [src])
+  const { loaded, errored, attach, onLoad, onError } = useImageStatus(src)
 
   return (
     <div className="relative w-full h-full bg-gray-200">
@@ -62,13 +46,13 @@ function TestimonialPhoto({
       {!errored ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          ref={imgRef}
+          ref={attach}
           src={src}
           alt={alt}
           loading="lazy"
           decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setErrored(true)}
+          onLoad={onLoad}
+          onError={onError}
           className={`w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}

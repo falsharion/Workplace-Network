@@ -19,7 +19,9 @@ function CuratedEventCard({ event }: { event: Event }) {
     hour12: true,
   })
   const weekday = date.toLocaleDateString('en-GB', { weekday: 'short' })
-  const flyer = (event as any).flyer_url as string | undefined
+  const flyer = event.flyer_url ?? undefined
+  // `category` is optional and not in the generated table types yet
+  const category = (event as { category?: string | null }).category
 
   return (
     <>
@@ -43,7 +45,7 @@ function CuratedEventCard({ event }: { event: Event }) {
         {/* Content — middle */}
         <div className="flex-1 min-w-0 flex flex-col justify-center py-4 px-3">
           <p className="text-gray-600 text-[10px] font-medium uppercase tracking-widest mb-0.5">
-            {(event as any).category ?? 'A Career & Work Conference'}
+            {category ?? 'A Career & Work Conference'}
           </p>
           <h4 className="text-gray-900 font-bold text-base mb-1 truncate">{event.name}</h4>
           {event.scripture_reference && (
@@ -80,7 +82,7 @@ function CuratedEventCard({ event }: { event: Event }) {
         {/* Content — left */}
         <div className="flex-1 min-w-0 flex flex-col justify-center py-4 px-4">
           <p className="text-gray-400 text-[10px] font-medium uppercase tracking-widest mb-1">
-            {(event as any).category ?? 'A Career & Work Conference'}
+            {category ?? 'A Career & Work Conference'}
           </p>
           <h4 className="text-gray-900 font-bold text-base mb-1 leading-snug">{event.name}</h4>
           <p className="text-gray-500 text-xs mb-2">

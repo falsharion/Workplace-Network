@@ -326,6 +326,9 @@ const [phoneNumber, setPhoneNumber] = useState('')
       const raw = localStorage.getItem(STORAGE_KEY)
       if (raw) {
         const draft = JSON.parse(raw) as Partial<DraftState>
+        // Restoring from localStorage has to wait until after mount: reading
+        // it during render would make the server and client HTML differ.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (draft.email) setEmail(draft.email)
         if (draft.firstName) setFirstName(draft.firstName)
         if (draft.lastName) setLastName(draft.lastName)
